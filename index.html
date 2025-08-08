@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowUp | Your Skincare Companion</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-flex">
+      <h1 class="logo">🌟 Glow<span>Up</span></h1>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#" class="cta-btn">Get Started</a>
+    </div>
+  </header>
+  <section class="hero" id="hero">
+    <div class="container hero-content" data-aos="fade-up">
+      <div class="hero-text">
+        <h2><span>GlowUp</span> – Your Skincare Companion</h2>
+        <p>✨ Track your skincare routine, get personalized tips, and glow like never before.</p>
+        <a href="#features" class="primary-btn">✨ Learn More</a>
+      </div>
+      <div class="hero-img">
+        <img src="images/glow.png" alt="Skincare" />
+      </div>
+    </div>
+  </section>
+  <section class="features" id="features">
+    <div class="container">
+      <h3 class="section-title" data-aos="fade-up">✨ Core Features</h3>
+      <div class="feature-grid">
+
+        <!-- Feature 1 -->
+        <div class="feature-card" data-aos="fade-up">
+          <div class="feature-icon">
+            <img src="images/skincare.jpg" alt="Routine Tracker" />
+          </div>
+          <h4>Routine Tracker</h4>
+          <p>Monitor your daily skincare habits and discover what works best for your skin.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon">
+            <img src="images/skin.jpg" alt="Skin Analysis" />
+          </div>
+          <h4>Skin Analysis</h4>
+          <p>AI-powered smart skin scanner with personalized product suggestions.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon">
+            <img src="images/insight.png" alt="Daily Insights" />
+          </div>
+          <h4>Daily Insights</h4>
+          <p>Get helpful reminders, expert tips, and glowing skin goals every day.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <h3 class="section-title" data-aos="fade-up">💬 What Our Users Say</h3>
+
+    <div class="testimonial-grid">
+
+      <!-- Testimonial 1 -->
+      <div class="testimonial-item" data-aos="fade-up">
+        <p>"GlowUp helped me build the perfect skincare routine. My confidence is glowing!"</p>
+        <div class="user-info">
+          <div>
+            <h4>Alina Malik</h4>
+            <span>Content Creator</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testimonial-item" data-aos="fade-up" data-aos-delay="100">
+        <p>"I love how GlowUp reminds me to take care of my skin daily. So useful!"</p>
+        <div class="user-info">
+          <div>
+            <h4>Ayesha Noor</h4>
+            <span>Student</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
+        <p>"Beautiful design, smart recommendations. It feels like a personal coach."</p>
+        <div class="user-info">
+          <div>
+            <h4>Fatima Rizwan</h4>
+            <span>Dermatology Intern</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+  <div class="signup-modal" id="signupModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <h3>Join GlowUp Today ✨</h3>
+      <form class="signup-form">
+        <input type="email" placeholder="Enter your email" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <footer class="footer" id="contact">
+    <p>&copy; 2025 GlowUp. All rights reserved.</p>
+  </footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+  const modal = document.getElementById("signupModal");
+  const openBtn = document.querySelector(".cta-btn");
+  const closeBtn = document.getElementById("closeModal");
+  openBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+    modal.style.display = "flex";
+  });
+  closeBtn.addEventListener("click", function () {
+    modal.style.display = "none";
+  });
+  window.addEventListener("click", function (e) {
+    if (e.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+  const form = document.querySelector(".signup-form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const emailInput = form.querySelector("input");
+
+    if (emailInput.value.trim() === "") {
+      alert("Please enter your email.");
+    } else {
+      alert("🎉 Thank you for subscribing, " + emailInput.value + "!");
+      emailInput.value = "";
+      modal.style.display = "none";
+    }
+  });
+</script>
+
+
+</body>
+</html>
